@@ -11,18 +11,18 @@ While caution is well deserved, we believe there is a way to ethically implement
 Regardless of whether the biometrics system is a fingerprint scanner, facial scanner, or iris scanner, the basics of biometric authentication are the same, and utilize the same common components: Enrolment, Templates, and Matching.
 
 #### Enrolment
-<kbd><img src="/images/Enroll.png" align="middle" width="900" ></kbd>
+<kbd><img src="images/Enroll.png" align="middle" width="900" ></kbd>
 
 When registering onto a biometrics authentication system for the first time, the user must input some biometric data such as a picture of their face, or a scan of a fingerprint: something that is unique to the individual and for which a recognition model can be built. Next, the system scans the biometric data to find the unique features that make up the image in a process called Feature Identification. Next, a Template, which is a compilation of measurement ratios of unique features from the biometric data, is created. For example, the ratio of the distance between the eyes to the length of the nose. In a secure process, the final steps would involve destroying the original biometric data, so only the template remains. It should be noted that not all systems destroy the original biometric data, and these systems are arguably less secure.
 
 #### Templates
 The templates from enrolment are stored in the system to be used later in matching. Templates are meant to provide obfuscation of the biometric data, and flexibility. Obfuscation occurs because the biometric data cannot be recreated from the template; the template only contains ratios, not the biometric data itself.  
-<kbd><img src="/images/Templates.png" align="middle" width="900" ></kbd>
+<kbd><img src="images/Templates.png" align="middle" width="900" ></kbd>
 
 Because living beings are dynamic, biometric systems need to have the ability to be flexible in their recognition of individuals based on things like facial hair, eyewear, lighting conditions, and distance from a camera. Templates allow for this flexibility by allowing for a subset of the total measured features to be used to determine a positive match. For example if a facial recognition model recorded 1000 unique measurements about a person’s face, it’s possible that only 100 measurements are needed to confirm a match. In basic terms, this means that half of a person’s face could be occluded and the biometrics system is still able to authenticate them.
 
 #### Matching
-<kbd><img src="/images/Matching.png" align="middle" width="900" ></kbd>
+<kbd><img src="images/Matching.png" align="middle" width="900" ></kbd>
 
 In a matching workflow such as a login operation, the user has their biometric data scanned, and an active template calculated. This active template is compared to the stored templates, and if a match is found, an authorization token is granted to log the user in.
 
@@ -87,7 +87,7 @@ For anyone wanting a more detailed template to work from, this example project b
 ## Creating Understanding with Users
 Although there are ways to make biometric authentication secure and private by design, it is challenging to communicate that assurance of safety to users in a meaningful way. On the MyPass project, the team at the City of Austin did something unique. A setup wizard was used to walk the users through a palm print authentication step-by-step. In the first step of this process, the user was invited to verify that their biometric data was not being transmitted over the internet, by turning off their device’s internet before completing the following steps. The wizard, which runs offline in their browser, then walks the user through the steps of image capture and processing. Once their palm print has been safely converted to a abstract template we delete the image data, communicate this to the user, and let them know that it is now safe to reconnect to the internet for template matching and authentication. This is intended to prove that the entire time that the system was in possession of their biometric data (i.e. their palm print), the internet was disconnected and thus that data could not be transmitted outside of their device.
 
-<kbd><img src="/images/Improvedbio.png" align="middle" width="800" ></kbd>
+<kbd><img src="images/Improvedbio.png" align="middle" width="800" ></kbd>
 
 ## Conclusion
 As with all technology, the way biometric authentication is implemented can impact its users for good or for harm.  The number of recent abuses in biometrics space have led some people to assume that all biometrics are inherently flawed and can’t be implemented without causing harm. However as we have noted, a careful implementation of biometric authentication can address ethical concerns over privacy and security as long as the individual's security is preserved through the proper handling of biometric data, and their privacy is preserved by taking steps to prevent biometric templates from being used against the individual in non-consensual mass surveillance.  
